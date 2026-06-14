@@ -31,8 +31,8 @@
   }
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', sans-serif; min-height: 100dvh; }
 
-  header { background: var(--accent); padding: 1rem 1.25rem 0.75rem; position: sticky; top: 0; z-index: 10; }
-  .hd-top { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  /* Header - シンプルに */
+  header { background: var(--accent); padding: 1rem 1.25rem; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; }
   .hd-icon { font-size: 24px; }
   .hd-text h1 { font-size: 17px; font-weight: 700; color: #fff; }
   .hd-text p { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 1px; }
@@ -41,6 +41,17 @@
   .sync-dot.syncing { background: #ffe082; animation: pulse 0.8s infinite; }
   @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
 
+  /* Tabs */
+  .tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 57px; z-index: 9; }
+  .tab { flex: 1; padding: 11px 0; font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; color: var(--text-3); border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; background: none; border-top: none; border-left: none; border-right: none; font-family: inherit; }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .main { max-width: 480px; margin: 0 auto; padding: 1rem 1rem 5rem; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Calendar - 履歴タブ内 */
+  .cal-card { background: var(--accent); border-radius: var(--radius); margin-bottom: 1rem; padding: 1rem 1rem 0.75rem; box-shadow: var(--shadow); }
   .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .cal-nav span { font-size: 15px; font-weight: 700; color: #fff; }
   .cal-nav button { background: rgba(255,255,255,0.2); border: none; color: #fff; font-size: 16px; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; }
@@ -55,14 +66,7 @@
   .cal-day.selected.has-dot::after { background: var(--accent); }
   .cal-day.other-month { color: rgba(255,255,255,0.3); pointer-events: none; }
 
-  .tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); }
-  .tab { flex: 1; padding: 11px 0; font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; color: var(--text-3); border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; background: none; border-top: none; border-left: none; border-right: none; font-family: inherit; }
-  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-  .main { max-width: 480px; margin: 0 auto; padding: 1rem 1rem 5rem; }
-  .page { display: none; }
-  .page.active { display: block; }
-
+  /* Form card */
   .card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
   .form-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .form-row:last-child { margin-bottom: 0; }
@@ -70,11 +74,13 @@
   .form-row input { flex: 1; background: var(--bg); border: 1px solid var(--border-md); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 14px; color: var(--text); font-family: inherit; }
   .form-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
+  /* Stats */
   .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
   .stat { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 14px 10px; text-align: center; box-shadow: var(--shadow); }
   .stat-num { font-size: 26px; font-weight: 700; line-height: 1; }
   .stat-lbl { font-size: 11px; color: var(--text-3); margin-top: 5px; }
 
+  /* Record buttons */
   .btn-row { display: flex; gap: 10px; margin-bottom: 1rem; }
   .btn-log { flex: 1; background: var(--surface); border: 1.5px solid var(--border-md); border-radius: var(--radius); padding: 18px 0 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; font-family: inherit; transition: background 0.15s, transform 0.1s; box-shadow: var(--shadow); }
   .btn-log .icon { font-size: 30px; }
@@ -88,6 +94,7 @@
 
   .sec-label { font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; padding: 0 2px; }
 
+  /* Log items */
   .log-list { display: flex; flex-direction: column; gap: 8px; }
   .log-item { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); animation: fadeIn 0.18s ease; }
   @keyframes fadeIn { from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none} }
@@ -100,6 +107,7 @@
   .li-btn.edit:hover { color: var(--accent); background: var(--accent-light); }
   .li-btn.del:hover { color: var(--red); background: rgba(220,48,48,0.08); }
 
+  /* Day header in history */
   .day-header { background: var(--accent-light); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
   .day-header-label { font-size: 14px; font-weight: 700; color: var(--accent-dark); flex: 1; }
   .day-badge { font-size: 11px; font-weight: 600; background: var(--accent); color: #fff; border-radius: var(--radius-pill); padding: 2px 8px; }
@@ -107,9 +115,9 @@
   .empty { text-align: center; padding: 2.5rem 0; color: var(--text-3); font-size: 14px; }
 
   /* Edit modal */
-  #edit-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: flex-end; justify-content: center; z-index: 300; padding: 0; }
+  #edit-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: flex-end; justify-content: center; z-index: 300; }
   #edit-overlay.open { display: flex; }
-  .edit-sheet { background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; padding: 1.25rem 1.25rem 2rem; width: 100%; max-width: 480px; box-shadow: 0 -4px 24px rgba(0,0,0,0.15); animation: slideUp 0.22s ease; }
+  .edit-sheet { background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; padding: 1.25rem 1.25rem 2rem; width: 100%; max-width: 480px; animation: slideUp 0.22s ease; }
   @keyframes slideUp { from{transform:translateY(100%)}to{transform:none} }
   .edit-sheet h2 { font-size: 16px; font-weight: 700; margin-bottom: 1rem; }
   .edit-type-row { display: flex; gap: 8px; margin-bottom: 1rem; }
@@ -122,7 +130,6 @@
   .edit-form-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .edit-btns { display: flex; gap: 8px; margin-top: 1rem; }
   .edit-save { flex: 1; padding: 12px 0; background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
-  .edit-save:hover { opacity: 0.85; }
   .edit-cancel { padding: 12px 18px; background: var(--bg); border: 1px solid var(--border-md); border-radius: var(--radius-sm); font-size: 15px; cursor: pointer; font-family: inherit; color: var(--text-2); }
 
   #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--surface); padding: 9px 20px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; white-space: nowrap; z-index: 400; }
@@ -154,7 +161,6 @@
   </div>
 </div>
 
-<!-- 編集シート -->
 <div id="edit-overlay">
   <div class="edit-sheet">
     <h2>記録を編集</h2>
@@ -162,18 +168,9 @@
       <button class="edit-type-btn" id="edit-btn-shishi" onclick="editSetType('shishi')">💧 おしっこ</button>
       <button class="edit-type-btn" id="edit-btn-unchi" onclick="editSetType('unchi')">💩 うんち</button>
     </div>
-    <div class="edit-form-row">
-      <label>日付</label>
-      <input id="edit-date" type="date">
-    </div>
-    <div class="edit-form-row">
-      <label>時刻</label>
-      <input id="edit-time" type="time">
-    </div>
-    <div class="edit-form-row">
-      <label>メモ</label>
-      <input id="edit-note" type="text" maxlength="60" placeholder="色、量など（任意）">
-    </div>
+    <div class="edit-form-row"><label>日付</label><input id="edit-date" type="date"></div>
+    <div class="edit-form-row"><label>時刻</label><input id="edit-time" type="time"></div>
+    <div class="edit-form-row"><label>メモ</label><input id="edit-note" type="text" maxlength="60" placeholder="色、量など（任意）"></div>
     <div class="edit-btns">
       <button class="edit-cancel" onclick="closeEdit()">キャンセル</button>
       <button class="edit-save" onclick="saveEdit()">保存する</button>
@@ -182,20 +179,12 @@
 </div>
 
 <header>
-  <div class="hd-top">
-    <div class="hd-icon">🐾</div>
-    <div class="hd-text">
-      <h1>トイレ記録</h1>
-      <p id="today-str"></p>
-    </div>
-    <div class="sync-dot" id="sync-dot"></div>
+  <div class="hd-icon">🐾</div>
+  <div class="hd-text">
+    <h1>トイレ記録</h1>
+    <p id="today-str"></p>
   </div>
-  <div class="cal-nav">
-    <button onclick="calMove(-1)">‹</button>
-    <span id="cal-title"></span>
-    <button onclick="calMove(1)">›</button>
-  </div>
-  <div class="cal-grid" id="cal-grid"></div>
+  <div class="sync-dot" id="sync-dot"></div>
 </header>
 
 <div class="tabs">
@@ -203,20 +192,12 @@
   <button class="tab" id="tab-history" onclick="switchTab('history')">📋 履歴</button>
 </div>
 
+<!-- 記録タブ -->
 <div class="main page active" id="page-record">
   <div class="card">
-    <div class="form-row">
-      <label>日付</label>
-      <input id="rec-date" type="date">
-    </div>
-    <div class="form-row">
-      <label>時刻</label>
-      <input id="rec-time" type="time">
-    </div>
-    <div class="form-row">
-      <label>メモ</label>
-      <input id="note-input" type="text" placeholder="色、量など（任意）" maxlength="60">
-    </div>
+    <div class="form-row"><label>日付</label><input id="rec-date" type="date"></div>
+    <div class="form-row"><label>時刻</label><input id="rec-time" type="time"></div>
+    <div class="form-row"><label>メモ</label><input id="note-input" type="text" placeholder="色、量など（任意）" maxlength="60"></div>
   </div>
   <div class="stats">
     <div class="stat"><div class="stat-num" id="s-all">0</div><div class="stat-lbl">今日 合計</div></div>
@@ -224,18 +205,24 @@
     <div class="stat"><div class="stat-num" id="s-unchi">0</div><div class="stat-lbl">💩 うんち</div></div>
   </div>
   <div class="btn-row">
-    <button class="btn-log shishi" onclick="record('shishi')">
-      <span class="icon">💧</span><span class="lbl">おしっこ</span>
-    </button>
-    <button class="btn-log unchi" onclick="record('unchi')">
-      <span class="icon">💩</span><span class="lbl">うんち</span>
-    </button>
+    <button class="btn-log shishi" onclick="record('shishi')"><span class="icon">💧</span><span class="lbl">おしっこ</span></button>
+    <button class="btn-log unchi" onclick="record('unchi')"><span class="icon">💩</span><span class="lbl">うんち</span></button>
   </div>
   <div class="sec-label">今日の記録</div>
   <div class="log-list" id="today-list"></div>
 </div>
 
+<!-- 履歴タブ -->
 <div class="main page" id="page-history">
+  <!-- カレンダーは履歴タブ内のみ -->
+  <div class="cal-card">
+    <div class="cal-nav">
+      <button onclick="calMove(-1)">‹</button>
+      <span id="cal-title"></span>
+      <button onclick="calMove(1)">›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
   <div id="history-content"></div>
 </div>
 
@@ -246,16 +233,15 @@ const FB_KEY = 'pet_log_fb_url';
 const LOCAL_KEY = 'pet_log_local';
 let fbUrl = null, logs = [], fbMode = false;
 let calYear, calMonth, selectedDate;
-let editTarget = null; // { fbKey, ts } of item being edited
-let editType = 'shishi';
+let editTarget = null, editType = 'shishi';
 
 function pad(n){ return String(n).padStart(2,'0'); }
 function nowDate(){ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 function nowTime(){ const d=new Date(); return pad(d.getHours())+':'+pad(d.getMinutes()); }
 function todayLabel(){ const d=new Date(); return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（本日）'; }
-function fmtDateLabel(dateStr){
-  const [y,m,d]=dateStr.split('-');
-  const w=['日','月','火','水','木','金','土'][new Date(dateStr+'T12:00:00').getDay()];
+function fmtDateLabel(ds){
+  const [y,m,d]=ds.split('-');
+  const w=['日','月','火','水','木','金','土'][new Date(ds+'T12:00:00').getDay()];
   return parseInt(y)+'年'+parseInt(m)+'月'+parseInt(d)+'日（'+w+'）';
 }
 function setSyncDot(s){ document.getElementById('sync-dot').className='sync-dot '+s; }
@@ -285,7 +271,7 @@ function renderCal(){
   const rem=(firstDay+daysInMonth)%7; if(rem) for(let i=1;i<=7-rem;i++) html+=`<div class="cal-day other-month">${i}</div>`;
   document.getElementById('cal-grid').innerHTML=html;
 }
-window.selectDate = function(ds){ selectedDate=ds; renderCal(); switchTab('history'); renderHistory(); };
+window.selectDate = function(ds){ selectedDate=ds; renderCal(); renderHistory(); };
 
 // ── Firebase ──────────────────────────────────────────────────
 async function fetchLogs(){
@@ -303,13 +289,11 @@ async function pushFirebase(entry){
   const res=await fetch(fbUrl+'/logs.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
   if(!res.ok) throw new Error();
 }
-async function updateFirebase(fbKey, entry){
+async function updateFirebase(fbKey,entry){
   const res=await fetch(fbUrl+'/logs/'+fbKey+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
   if(!res.ok) throw new Error();
 }
-async function deleteFirebase(fbKey){
-  await fetch(fbUrl+'/logs/'+fbKey+'.json',{method:'DELETE'});
-}
+async function deleteFirebase(fbKey){ await fetch(fbUrl+'/logs/'+fbKey+'.json',{method:'DELETE'}); }
 function loadLocal(){ try{ return JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]'); }catch(e){ return []; } }
 function saveLocal(){ try{ localStorage.setItem(LOCAL_KEY,JSON.stringify(logs)); }catch(e){} }
 
@@ -323,34 +307,22 @@ window.record = async function(type){
   document.getElementById('note-input').value='';
   document.getElementById('rec-date').value=nowDate();
   document.getElementById('rec-time').value=nowTime();
-  if(fbMode){
-    setSyncDot('syncing');
-    try{ await pushFirebase(entry); await fetchLogs(); }catch(e){ showToast('保存に失敗しました'); setSyncDot('offline'); return; }
-    setSyncDot('online');
-  } else {
-    entry.fbKey=null; logs.unshift(entry); logs.sort((a,b)=>b.ts-a.ts); saveLocal(); renderAll();
-  }
+  if(fbMode){ setSyncDot('syncing'); try{ await pushFirebase(entry); await fetchLogs(); setSyncDot('online'); }catch(e){ showToast('保存に失敗しました'); setSyncDot('offline'); return; } }
+  else { entry.fbKey=null; logs.unshift(entry); logs.sort((a,b)=>b.ts-a.ts); saveLocal(); renderAll(); }
   showToast((type==='shishi'?'💧 おしっこ':'💩 うんち')+'を記録しました');
 };
 
 // ── Delete ─────────────────────────────────────────────────────
-window.del = async function(fbKey, ts){
+window.del = async function(fbKey,ts){
   if(!confirm('この記録を削除しますか？')) return;
-  if(fbMode && fbKey){
-    setSyncDot('syncing');
-    try{ await deleteFirebase(fbKey); await fetchLogs(); }catch(e){ showToast('削除に失敗しました'); return; }
-    setSyncDot('online');
-  } else {
-    logs=logs.filter(l=>l.ts!==ts); saveLocal(); renderAll();
-  }
+  if(fbMode&&fbKey){ setSyncDot('syncing'); try{ await deleteFirebase(fbKey); await fetchLogs(); setSyncDot('online'); }catch(e){ showToast('削除に失敗しました'); return; } }
+  else { logs=logs.filter(l=>l.ts!==ts); saveLocal(); renderAll(); }
 };
 
-// ── Edit modal ─────────────────────────────────────────────────
-window.openEdit = function(fbKey, ts){
-  const item=logs.find(l=>l.ts===ts);
-  if(!item) return;
-  editTarget={fbKey, ts};
-  editType=item.type;
+// ── Edit ───────────────────────────────────────────────────────
+window.openEdit = function(fbKey,ts){
+  const item=logs.find(l=>l.ts===ts); if(!item) return;
+  editTarget={fbKey,ts}; editType=item.type;
   document.getElementById('edit-date').value=item.date;
   document.getElementById('edit-time').value=item.time||'00:00';
   document.getElementById('edit-note').value=item.note||'';
@@ -370,26 +342,17 @@ window.saveEdit = async function(){
   const note=document.getElementById('edit-note').value.trim();
   const ts=new Date(dateStr+'T'+timeStr+':00').getTime();
   const updated={type:editType,note,ts,date:dateStr,time:timeStr};
-  if(fbMode && editTarget.fbKey){
-    setSyncDot('syncing');
-    try{ await updateFirebase(editTarget.fbKey, updated); await fetchLogs(); }catch(e){ showToast('保存に失敗しました'); return; }
-    setSyncDot('online');
-  } else {
-    const idx=logs.findIndex(l=>l.ts===editTarget.ts);
-    if(idx!==-1){ logs[idx]={...logs[idx],...updated}; logs.sort((a,b)=>b.ts-a.ts); saveLocal(); renderAll(); }
-  }
-  closeEdit();
-  showToast('記録を更新しました');
+  if(fbMode&&editTarget.fbKey){ setSyncDot('syncing'); try{ await updateFirebase(editTarget.fbKey,updated); await fetchLogs(); setSyncDot('online'); }catch(e){ showToast('保存に失敗しました'); return; } }
+  else { const idx=logs.findIndex(l=>l.ts===editTarget.ts); if(idx!==-1){ logs[idx]={...logs[idx],...updated}; logs.sort((a,b)=>b.ts-a.ts); saveLocal(); renderAll(); } }
+  closeEdit(); showToast('記録を更新しました');
 };
-// overlay background tap to close
-document.getElementById('edit-overlay').addEventListener('click', function(e){ if(e.target===this) closeEdit(); });
+document.getElementById('edit-overlay').addEventListener('click',function(e){ if(e.target===this) closeEdit(); });
 
 // ── Render ─────────────────────────────────────────────────────
 function logItemHTML(l){
   const icon=l.type==='shishi'?'💧':'💩';
   const typeName=l.type==='shishi'?'おしっこ':'うんち';
   const note=l.note?' · '+l.note:'';
-  const fbK=l.fbKey||'';
   return `<div class="log-item">
     <div class="li-icon">${icon}</div>
     <div class="li-info">
@@ -397,21 +360,19 @@ function logItemHTML(l){
       <div class="li-meta">${l.time||'--:--'}${note}</div>
     </div>
     <div class="li-actions">
-      <button class="li-btn edit" onclick="openEdit('${fbK}',${l.ts})" aria-label="編集">✏️</button>
-      <button class="li-btn del" onclick="del('${fbK}',${l.ts})" aria-label="削除">✕</button>
+      <button class="li-btn edit" onclick="openEdit('${l.fbKey||''}',${l.ts})" aria-label="編集">✏️</button>
+      <button class="li-btn del" onclick="del('${l.fbKey||''}',${l.ts})" aria-label="削除">✕</button>
     </div>
   </div>`;
 }
 function renderAll(){ renderCal(); renderToday(); updateStats(); if(document.getElementById('page-history').classList.contains('active')) renderHistory(); }
 function renderToday(){
-  const today=nowDate();
-  const tl=logs.filter(l=>l.date===today).slice().sort((a,b)=>a.ts-b.ts);
+  const tl=logs.filter(l=>l.date===nowDate()).slice().sort((a,b)=>a.ts-b.ts);
   const el=document.getElementById('today-list');
   el.innerHTML=tl.length?tl.map(l=>logItemHTML(l)).join(''):'<div class="empty">今日の記録はまだありません</div>';
 }
 function updateStats(){
-  const today=nowDate();
-  const tl=logs.filter(l=>l.date===today);
+  const tl=logs.filter(l=>l.date===nowDate());
   document.getElementById('s-all').textContent=tl.length;
   document.getElementById('s-shishi').textContent=tl.filter(l=>l.type==='shishi').length;
   document.getElementById('s-unchi').textContent=tl.filter(l=>l.type==='unchi').length;
