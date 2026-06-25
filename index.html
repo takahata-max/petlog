@@ -298,10 +298,25 @@ function loadLocal(){ try{ return JSON.parse(localStorage.getItem(LOCAL_KEY)||'[
 function saveLocal(){ try{ localStorage.setItem(LOCAL_KEY,JSON.stringify(logs)); }catch(e){} }
 
 // ── Record ─────────────────────────────────────────────────────
+// 入力欄の日付・時刻が「今」と一致している場合のみその値を使う。
+// アプリを開いたまま時間が経過していた場合（入力欄が古いまま）は、
+// 押した瞬間の本当の現在時刻を優先して使う（不具合修正）。
 window.record = async function(type){
   const note=document.getElementById('note-input').value.trim();
-  const dateStr=document.getElementById('rec-date').value||nowDate();
-  const timeStr=document.getElementById('rec-time').value||nowTime();
+  const inputDate=document.getElementById('rec-date').value;
+  const inputTime=document.getElementById('rec-time').value;
+  const realDate=nowDate();
+  const realTime=nowTime();
+  // 入力欄が「今日」になっていなければ、明確に手動修正されたものとみなしてそのまま使う。
+  // 入力欄が「今日」のままなら、時刻は必ず最新の現在時刻で上書きする。
+  let dateStr, timeStr;
+  if(inputDate && inputDate !== realDate){
+    dateStr = inputDate;
+    timeStr = inputTime || realTime;
+  } else {
+    dateStr = realDate;
+    timeStr = realTime;
+  }
   const ts=new Date(dateStr+'T'+timeStr+':00').getTime();
   const entry={type,note,ts,date:dateStr,time:timeStr};
   document.getElementById('note-input').value='';
@@ -424,6 +439,26 @@ window.skipFirebase = function(){
     fbUrl=saved.replace(/\/$/,''); fbMode=true; setSyncDot('syncing');
     fetchLogs(); setInterval(fetchLogs,5000);
   }
+
+  // 入力欄が古い時刻のまま固定される不具合の対策：
+  // ① 1分ごとに、入力欄が「今日」のままなら時刻を最新に更新する
+  // ② アプリをバックグラウンドから復帰した時（開き直した時）にも更新する
+  function refreshNowFields(){
+    const dateEl=document.getElementById('rec-date');
+    const timeEl=document.getElementById('rec-time');
+    if(dateEl.value===nowDate() || !dateEl.value){
+      dateEl.value=nowDate();
+      timeEl.value=nowTime();
+    }
+    document.getElementById('today-str').textContent=todayLabel();
+  }
+  setInterval(refreshNowFields, 60*1000);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible'){
+      refreshNowFields();
+      if(fbMode) fetchLogs();
+    }
+  });
 })();
 </script>
 </body>
